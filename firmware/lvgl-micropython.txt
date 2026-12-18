@@ -1,0 +1,4 @@
+clone lvgl-micropython into the firmware directory.
+1. Do not use --recursive.
+2. https://github.com/lvgl-micropython/lvgl_micropython.git
+
