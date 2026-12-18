@@ -25,4 +25,7 @@ cd ~/micropython_projects/gas_gauge_eez-studio
 tools/build_fw.sh   # this takes about 10 minutes to build
 tools/deploy_mp.sh
 tools/deploy_app.sh
+
+mpremote reset; sleep 2; mpremote run main.py
+
 ```
