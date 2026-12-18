@@ -2,7 +2,7 @@
 #
 # EEZ screen "Watch", widgets in this order (back to front):
 #   img_gauge_dial    gauge_dial.png    X 0,   Y 0
-#   img_gauge_needle  gauge_needle.png  X 114, Y 140   pivot 6, 28
+#   img_gauge_needle  gauge_needle.png  X 114, Y 140   pivot 12, 96
 
 import time
 import machine
@@ -10,54 +10,48 @@ import asyncio
 import eezui
 from ui import Screen
 
-BEATS_PER_SECOND = 1
-
-PIVOTS = {
-    "img_gauge_needle": (9, 102),
-}
 
 POLL_MS = 40
-DOUBLE_CLICK_MS = 350     # only active while setting, so entering set mode is instant
 
+_PIVOT_X = 12
+_PIVOT_Y = 96
+
+PIVOTS = {
+    "img_gauge_needle": (_PIVOT_X, _PIVOT_Y),
+}
 
 class GaugeScreen(Screen):
     screen_id = eezui.SCREEN_MAIN
 
     def __init__(self, app):
         super().__init__(app)
-        self._angle = {}
-        self._last_s = None
-        self._s_tick = 0
         self._pivots_set = False
-        self.setting = False
-        self.set_gauge_needle = 0
 
-    # ---- hands ----
+    # ---- needle ----
     def _rotate(self, name, level):
-        print("_rotate")
-        eezui.set_rotation(name, level)
+        #print("_rotate", level)
+        eezui.set_rotation(name, int(level))
 
-    def _show(self, level=1000):
-        #print("_show")
+    def update(self, level):
         self._rotate("img_gauge_needle", level)
-
-    def update(self):
-        #print("update")
-        self._show()
 
     # ---- lifecycle ----
     def enter(self):
-        print("enter")
         if not self._pivots_set:
             for name, (x, y) in PIVOTS.items():
+                #print("pivot: ", name, x, y)
                 eezui.set_pivot(name, x, y)
             self._pivots_set = True
-        self.update()
+        self.update(0)
 
     async def run(self):
         print("gauge.run")
-        # Poll quickly so the beat lines up with the RTC's second boundary and
-        # the crown feels immediate; hands redraw only when their angle changes.
         while True:
-            self.update()
-            await asyncio.sleep_ms(POLL_MS)
+            for i in range(-900, 900, 10):
+                self.update(i)
+                await asyncio.sleep_ms(POLL_MS)
+            for i in range(900, -900, -10):
+                self.update(i)
+                await asyncio.sleep_ms(POLL_MS)         
+
+
