@@ -18,8 +18,8 @@ cd ~/micropython_projects
 git clone https://github.com/foldedtoad/gas_gauge_eez-studio.git
 cd gas_gauge_eez-studio
 
-cd ~/micropython_projects/gas_gauge_eez-studio/firmware/lvgl_micropython
-git submodule update --init lib/micropython     # moves MicroPython to 8dc05cd
+cd ~/micropython_projects/gas_gauge_eez-studio/firmware/
+git clone https://github.com/lvgl-micropython/lvgl_micropython.git
 cd ~/micropython_projects/gas_gauge_eez-studio
 
 tools/build_fw.sh   # this takes about 10 minutes to build
