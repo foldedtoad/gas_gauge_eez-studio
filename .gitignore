@@ -1,0 +1,5 @@
+build/
+build.log
+__pycache__/
+*.pyc
+lvgl_micropython/*.bin
