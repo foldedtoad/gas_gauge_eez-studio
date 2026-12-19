@@ -31,5 +31,5 @@ tools/deploy_app.sh
 mpremote reset; sleep 2; mpremote run main.py
 
 ```
-<img src="docs/images/ees-studio.png" title="EEZ-Studio">
+<img src="docs/images/eez-studio.png" title="EEZ-Studio">
 
